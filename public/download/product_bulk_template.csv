@@ -1,0 +1,2 @@
+part_number,name,brand_id,category_id,unit_price,current_stock,unit,description,thumbnail_img,photos
+001-10-EXAMPLE,"Example radiator breather valve",1,258,8.25,10,pc,"Short description of the part",https://example.com/images/part-front.jpg,"https://example.com/images/part-side.jpg,https://example.com/images/part-back.jpg"

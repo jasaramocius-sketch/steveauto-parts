@@ -1,0 +1,4 @@
+User-agent: *
+
+# Site is not meant to be publicly indexed right now — block everything.
+Disallow: /

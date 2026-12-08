@@ -1,0 +1,984 @@
+/* ============================================================================
+   ADMIN PANEL — CUSTOM THEME
+   ----------------------------------------------------------------------------
+   Loaded after aiz-core.css in backend/layouts/app.blade.php, so rules here
+   win the cascade. Storefront is NOT affected — this file is admin-only.
+
+   Phase 1 — Design foundation (tokens, typography, cards, tables)
+   Phase 2 — Shell (sidebar, topbar, footer)
+   ============================================================================ */
+
+
+/* ============================================================================
+   1. DESIGN TOKENS
+   Promoted from the dashboard's scoped --dash-* set so every admin page
+   shares one visual language.
+   ============================================================================ */
+:root {
+    /* Brand — navy, matches the logo */
+    --primary:        #2c4a7c;
+    --hov-primary:    #1f3658;
+    --soft-primary:   rgba(44, 74, 124, 0.15);
+
+    /* Palette */
+    --ap-navy:        #2c4a7c;
+    --ap-navy-dark:   #1f3658;
+    --ap-ink:         #2b3445;
+    --ap-muted:       #8a93a6;
+    --ap-line:        #eef1f6;
+    --ap-line-strong: #e2e8f2;
+    --ap-bg-soft:     #f6f8fc;
+
+    /* Status colours — shared with the dashboard badges */
+    --ap-blue:        #3fa9f5;
+    --ap-purple:      #7c5cff;
+    --ap-green:       #23c4a0;
+    --ap-green-ink:   #1e9e7d;
+    --ap-orange:      #ff8b3d;
+    --ap-amber-ink:   #b8860b;
+    --ap-red:         #fd5d7d;
+    --ap-red-ink:     #d6455d;
+
+    /* Radius scale */
+    --ap-r-sm:        8px;
+    --ap-r-md:        12px;
+    --ap-r-lg:        14px;
+
+    /* Shadow scale */
+    --ap-shadow-sm:   0 4px 18px rgba(44, 74, 124, .05);
+    --ap-shadow-md:   0 10px 26px rgba(44, 74, 124, .12);
+
+    /* Sidebar — navy-tinted dark so the shell matches the brand */
+    --ap-side-bg:        #16203a;
+    --ap-side-bg-deep:   #111a30;
+    --ap-side-text:      #98a3b8;
+    --ap-side-text-dim:  rgba(255, 255, 255, .34);
+    --ap-side-accent:    #4d94e8;
+    --ap-side-hover-bg:  rgba(255, 255, 255, .05);
+    --ap-side-active-bg: rgba(77, 148, 232, .14);
+}
+
+
+/* ============================================================================
+   2. BASE TYPOGRAPHY
+   Was a flat 12px everywhere — too small for long list pages.
+   ============================================================================ */
+body {
+    font-size: 13px;
+    color: var(--ap-ink);
+}
+
+.aiz-main-content h1,
+.aiz-main-content h2,
+.aiz-main-content h3,
+.aiz-main-content h4,
+.aiz-main-content h5,
+.aiz-main-content h6 {
+    color: var(--ap-ink);
+}
+
+.aiz-main-content .text-muted { color: var(--ap-muted) !important; }
+
+
+/* ============================================================================
+   3. SHELL — SIDEBAR                                              [Phase 2]
+   ============================================================================ */
+
+/* Base surface */
+.aiz-sidebar.left            { background-color: var(--ap-side-bg); }
+.aiz-side-nav-logo-wrap      { background-color: var(--ap-side-bg-deep); }
+
+/* Logo block — give it a real divider instead of a colour-only seam */
+.aiz-side-nav-logo-wrap {
+    border-bottom: 1px solid rgba(255, 255, 255, .06);
+}
+
+/* Menu search box */
+.aiz-sidebar #menu-search {
+    background-color: rgba(255, 255, 255, .06) !important;
+    border: 1px solid rgba(255, 255, 255, .08) !important;
+    border-radius: var(--ap-r-sm);
+    height: 34px;
+    font-size: 12.5px;
+    transition: border-color .18s ease, background-color .18s ease;
+}
+.aiz-sidebar #menu-search::placeholder { color: rgba(255, 255, 255, .38); }
+.aiz-sidebar #menu-search:focus {
+    background-color: rgba(255, 255, 255, .10) !important;
+    border-color: var(--ap-side-accent) !important;
+    box-shadow: none;
+}
+
+/* --- Menu search results --- */
+/* Each hit shows its parent group above the item, so "Blog System > All Posts"
+   is distinguishable from a bare "All Posts". */
+.ap-search-hit {
+    flex-direction: column;
+    align-items: flex-start !important;
+    line-height: 1.35;
+}
+.ap-search-group {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+    color: var(--ap-side-text-dim);
+}
+#search-menu .aiz-side-nav-link { padding-top: 8px; padding-bottom: 8px; }
+#search-menu .aiz-side-nav-icon { font-size: 12px; opacity: .55; align-self: center; }
+
+/* --- Section headings (MAIN / CATALOG / SALES / …) --- */
+.aiz-side-nav-section {
+    padding: 18px 25px 7px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    color: var(--ap-side-text-dim);
+    pointer-events: none;
+    user-select: none;
+}
+.aiz-side-nav-section:first-child { padding-top: 4px; }
+[dir="rtl"] .aiz-side-nav-section { text-align: right; }
+/* The in-menu search hides #main-menu wholesale, so the headings go with it —
+   no extra rule needed. Collapsed mode slides the whole sidebar off-screen. */
+
+/* --- Top level items --- */
+.aiz-side-nav-list .aiz-side-nav-link {
+    padding: 11px 25px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--ap-side-text);
+    position: relative;
+    border-radius: 0;
+    transition: color .18s ease, background-color .18s ease;
+}
+
+.aiz-side-nav-list .aiz-side-nav-icon {
+    color: var(--ap-side-text);
+    margin-right: 10px;
+    font-size: 17px;
+    opacity: .9;
+}
+[dir="rtl"] .aiz-side-nav-list .aiz-side-nav-icon { margin-right: 0; margin-left: 10px; }
+
+/* Hover */
+.aiz-side-nav-list .aiz-side-nav-link:hover {
+    color: #fff;
+    background-color: var(--ap-side-hover-bg);
+}
+.aiz-side-nav-list .aiz-side-nav-link:hover .aiz-side-nav-icon {
+    color: #fff;
+    opacity: 1;
+}
+
+/* Active — left accent bar + soft tint + white text */
+.aiz-side-nav-list .aiz-side-nav-link.active,
+.aiz-side-nav-list .aiz-side-nav-link.level-2-active,
+.aiz-side-nav-list .aiz-side-nav-link.level-3-active {
+    color: #fff;
+    background-color: var(--ap-side-active-bg);
+    font-weight: 600;
+}
+.aiz-side-nav-list .aiz-side-nav-link.active::before,
+.aiz-side-nav-list .aiz-side-nav-link.level-2-active::before,
+.aiz-side-nav-list .aiz-side-nav-link.level-3-active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--ap-side-accent);
+    border-radius: 0 3px 3px 0;
+}
+[dir="rtl"] .aiz-side-nav-list .aiz-side-nav-link.active::before,
+[dir="rtl"] .aiz-side-nav-list .aiz-side-nav-link.level-2-active::before,
+[dir="rtl"] .aiz-side-nav-list .aiz-side-nav-link.level-3-active::before {
+    left: auto;
+    right: 0;
+    border-radius: 3px 0 0 3px;
+}
+.aiz-side-nav-list .aiz-side-nav-link.active .aiz-side-nav-icon,
+.aiz-side-nav-list .aiz-side-nav-link.level-2-active .aiz-side-nav-icon {
+    color: var(--ap-side-accent);
+    opacity: 1;
+}
+
+/* Open parent (submenu expanded) — keep it readable but not "selected" */
+.aiz-side-nav-list [aria-expanded="true"].aiz-side-nav-link { color: #fff; }
+.aiz-side-nav-list [aria-expanded="true"].aiz-side-nav-link .aiz-side-nav-icon { color: #fff; opacity: 1; }
+
+/* --- Submenu (level 2 / 3) --- */
+.aiz-side-nav-list .level-2 {
+    background-color: rgba(0, 0, 0, .16);
+}
+.aiz-side-nav-list .level-2 .aiz-side-nav-link {
+    padding: 9px 25px 9px 54px;
+    font-size: 0.78125rem;
+    font-weight: 400;
+}
+[dir="rtl"] .aiz-side-nav-list .level-2 .aiz-side-nav-link { padding: 9px 54px 9px 25px; }
+
+/* Third level (Facebook / Google / Shipping children).
+   These lists are nested INSIDE .level-2, so the shorthand above also matched
+   them and overrode aiz-core's padding-left:68px with 54px — putting the text
+   exactly where the bullet sits, so the dot landed on the first character.
+   Restore the deeper indent and keep the bullet in the gutter. */
+.aiz-side-nav-list .level-3 .aiz-side-nav-link {
+    padding-left: 68px;
+    padding-right: 25px;
+}
+.aiz-side-nav-list .level-3 .aiz-side-nav-link:after { left: 54px; }
+
+[dir="rtl"] .aiz-side-nav-list .level-3 .aiz-side-nav-link {
+    padding-left: 25px;
+    padding-right: 68px;
+}
+[dir="rtl"] .aiz-side-nav-list .level-3 .aiz-side-nav-link:after { left: auto; right: 54px; }
+
+/* Submenu bullet */
+.aiz-side-nav-list .level-2 .aiz-side-nav-link:after {
+    height: 5px;
+    width: 5px;
+    border-color: rgba(255, 255, 255, .28);
+    top: calc(50% - 2.5px);
+}
+.aiz-side-nav-list .level-2 .aiz-side-nav-link:hover:after {
+    background: var(--ap-side-accent);
+    border-color: var(--ap-side-accent);
+}
+.aiz-side-nav-list .level-2 .aiz-side-nav-link.active:after,
+.aiz-side-nav-list .level-2 .aiz-side-nav-link.level-2-active:after {
+    background: var(--ap-side-accent);
+    border-color: var(--ap-side-accent);
+}
+
+/* Submenu expand arrow */
+.aiz-side-nav-list .aiz-side-nav-arrow::after { transition: transform .25s ease; }
+
+/* Count badges inside the menu (pending sellers, unread tickets, …) */
+.aiz-side-nav-list .badge-info {
+    background-color: var(--ap-side-accent);
+    color: #fff;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 7px;
+    align-self: center;
+}
+
+/* Scrollbar inside the sidebar.
+   aiz-core hard-codes the gutter to #1e1e2d (the old purple-black), which reads
+   as a dark stripe against the navy surface — so the background is overridden
+   here too, not just the width. */
+.aiz-sidebar.left::-webkit-scrollbar {
+    width: 6px;
+    background: var(--ap-side-bg);
+}
+.aiz-sidebar.left::-webkit-scrollbar-track {
+    background: var(--ap-side-bg);
+}
+.aiz-sidebar.left::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, .14);
+    border-radius: 6px;
+}
+.aiz-sidebar.left::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, .26); }
+
+/* Firefox. The theme's `scrollbar-color` is invalid (it needs thumb + track). */
+.aiz-sidebar.left {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, .14) var(--ap-side-bg);
+}
+
+
+/* ============================================================================
+   4. SHELL — TOPBAR                                               [Phase 2]
+   ============================================================================ */
+.aiz-topbar {
+    background-color: #fff;
+    border-bottom: 1px solid var(--ap-line);
+    box-shadow: 0 2px 12px rgba(44, 74, 124, .05);
+}
+
+/* Icon buttons in the topbar — consistent circular targets.
+   .btn-icon ships padding:0.6rem and line-height:1.4; inside a fixed 34px box
+   that pushes the glyph off-centre, so both are reset and the icon is centred
+   with flex instead. */
+.aiz-topbar .btn-icon.btn-circle {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--ap-bg-soft);
+    border: 1px solid var(--ap-line);
+    color: var(--ap-navy);
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+.aiz-topbar .btn-icon.btn-circle i {
+    line-height: 1;
+    font-size: 18px;
+    display: block;
+}
+.aiz-topbar .btn-icon.btn-circle:hover {
+    background-color: var(--soft-primary);
+    border-color: rgba(44, 74, 124, .25);
+    color: var(--ap-navy-dark);
+}
+
+/* Clear Cache — keep it distinct but calmer */
+.aiz-topbar .btn-soft-danger {
+    border-radius: var(--ap-r-sm);
+    font-weight: 600;
+    padding: 6px 12px;
+}
+
+/* Notification bell */
+.aiz-topbar .la-bell { color: var(--ap-ink); }
+.aiz-topbar .badge-dot.badge-primary { background-color: var(--ap-red); }
+
+/* Dropdown panels */
+.aiz-topbar .dropdown-menu {
+    border: 1px solid var(--ap-line);
+    border-radius: var(--ap-r-md);
+    box-shadow: var(--ap-shadow-md);
+    overflow: hidden;
+}
+.aiz-topbar .dropdown-item {
+    font-size: 13px;
+    padding: 9px 16px;
+    transition: background-color .15s ease, color .15s ease;
+}
+.aiz-topbar .dropdown-item:hover {
+    background-color: var(--ap-bg-soft);
+    color: var(--ap-navy);
+}
+.aiz-topbar .dropdown-item i { font-size: 16px; margin-right: 8px; vertical-align: -2px; }
+
+/* Notification list rows */
+.aiz-topbar .list-group-item {
+    border-color: var(--ap-line);
+    padding: 11px 4px;
+    font-size: 12.5px;
+    gap: 10px;
+}
+.aiz-topbar .list-group-item:hover { background-color: var(--ap-bg-soft); }
+.aiz-topbar .list-group-item .min-w-0 { min-width: 0; }
+
+.ap-notif-icon {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--ap-r-sm);
+    background: var(--soft-primary);
+    color: var(--ap-navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    margin-top: 1px;
+}
+
+/* "View All Notifications" footer link */
+.aiz-topbar .dropdown-menu .border-top > a {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ap-navy) !important;
+    background: var(--ap-bg-soft);
+    transition: background-color .15s ease;
+}
+.aiz-topbar .dropdown-menu .border-top > a:hover { background: var(--soft-primary); }
+
+/* User chip */
+.aiz-topbar .avatar img {
+    border: 2px solid var(--ap-line);
+    border-radius: 50%;
+}
+
+/* User chip name/role */
+.aiz-topbar .fw-500 { color: var(--ap-ink); }
+
+
+/* ============================================================================
+   5. SHELL — FOOTER                                               [Phase 2]
+   ============================================================================ */
+.aiz-main-content > .bg-white.text-center {
+    background-color: transparent !important;
+    border-top: 1px solid var(--ap-line);
+    color: var(--ap-muted);
+    font-size: 12px;
+    padding-top: 14px !important;
+    padding-bottom: 14px !important;
+    margin-top: 24px;
+}
+
+
+/* ============================================================================
+   5b. PAGE HEADER                                                 [Phase 3]
+   Rendered by backend/inc/page_header.blade.php — breadcrumb, title, actions.
+   ============================================================================ */
+.ap-page-header {
+    margin: 4px 0 18px;
+}
+
+/* --- Breadcrumb --- */
+.ap-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--ap-muted);
+    margin: 0 0 7px;
+}
+.ap-breadcrumb a        { color: var(--ap-muted); transition: color .15s ease; }
+.ap-breadcrumb a:hover  { color: var(--ap-navy); text-decoration: none; }
+.ap-breadcrumb .sep     { opacity: .45; }
+.ap-breadcrumb .current { color: var(--ap-ink); font-weight: 600; }
+
+/* --- Title row --- */
+.ap-page-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.ap-page-title {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ap-ink);
+}
+
+/* Back arrow — a real link to the parent page, not history.back() */
+.ap-back-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin-right: 4px;
+    border-radius: var(--ap-r-sm);
+    color: var(--ap-navy);
+    background: var(--soft-primary);
+    font-size: 17px;
+    flex-shrink: 0;
+    transition: background-color .15s ease, color .15s ease;
+}
+.ap-back-link:hover { background: rgba(44, 74, 124, .22); color: var(--ap-navy-dark); }
+[dir="rtl"] .ap-back-link { margin-right: 0; margin-left: 4px; }
+[dir="rtl"] .ap-back-link i { transform: scaleX(-1); }
+
+/* --- Action buttons --- */
+.ap-page-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-left: auto;
+}
+[dir="rtl"] .ap-page-actions { margin-left: 0; margin-right: auto; }
+
+@media (max-width: 575px) {
+    .ap-page-title    { font-size: 17px; }
+    .ap-page-actions  { width: 100%; margin-left: 0; }
+}
+
+
+/* ============================================================================
+   6. CARDS
+   (Carried over from the old inline block in app.blade.php, then extended
+   to match the dashboard's 14px radius + soft shadow.)
+   ============================================================================ */
+.aiz-main-content .card {
+    border: 1px solid var(--ap-line);
+    border-radius: var(--ap-r-lg);
+    box-shadow: var(--ap-shadow-sm);
+}
+.aiz-main-content .card-header {
+    border-bottom: 1px solid var(--ap-line);
+    background-color: transparent;
+    padding: 15px 20px;
+}
+.aiz-main-content .card-header h5,
+.aiz-main-content .card-header h6,
+.aiz-main-content .card-header h1 {
+    color: var(--ap-ink);
+    font-weight: 700;
+    font-size: 14px;
+}
+.aiz-main-content .card-body { padding: 18px 20px; }
+
+
+/* ============================================================================
+   7. TABLES
+   ============================================================================ */
+.aiz-main-content table.aiz-table thead th {
+    background: var(--ap-bg-soft);
+    color: var(--ap-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: .4px;
+    border-top: none;
+    border-bottom: 1px solid var(--ap-line-strong);
+    padding-top: 12px;
+    padding-bottom: 12px;
+    white-space: nowrap;
+}
+
+.aiz-main-content table.aiz-table tbody td {
+    vertical-align: middle;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    border-top: 1px solid var(--ap-line);
+    font-size: 13px;
+}
+.aiz-main-content table.aiz-table tbody tr { transition: background-color .15s ease; }
+.aiz-main-content table.aiz-table tbody tr:hover { background: var(--ap-bg-soft); }
+
+/* --- Status badges ------------------------------------------------------- */
+/* One badge language across the panel: soft tint + strong text, matching the
+   dashboard's pills. Scoped to .aiz-main-content so the sidebar count badges
+   and topbar dot keep their own styling. */
+.aiz-main-content .badge {
+    border-radius: 20px;
+    padding: .38em .75em;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: .2px;
+    line-height: 1.4;
+    border: 0;
+}
+
+.aiz-main-content .badge-primary,
+.aiz-main-content .badge-soft-primary   { background-color: rgba(44, 74, 124, .12);  color: var(--ap-navy); }
+.aiz-main-content .badge-info,
+.aiz-main-content .badge-soft-info      { background-color: rgba(63, 169, 245, .14); color: #1c7fc4; }
+.aiz-main-content .badge-success,
+.aiz-main-content .badge-soft-success   { background-color: rgba(35, 196, 160, .16); color: var(--ap-green-ink); }
+.aiz-main-content .badge-warning,
+.aiz-main-content .badge-soft-warning   { background-color: rgba(255, 193, 7, .18);  color: var(--ap-amber-ink); }
+.aiz-main-content .badge-danger,
+.aiz-main-content .badge-soft-danger    { background-color: rgba(253, 93, 125, .15); color: var(--ap-red-ink); }
+.aiz-main-content .badge-secondary,
+.aiz-main-content .badge-light,
+.aiz-main-content .badge-soft-secondary { background-color: var(--ap-bg-soft);       color: var(--ap-muted); }
+
+/* --- Empty state --------------------------------------------------------- */
+/* Rendered by backend/inc/empty_state.blade.php in a @forelse @empty branch. */
+.aiz-main-content table.aiz-table tbody tr.ap-empty-row:hover { background: transparent; }
+.aiz-main-content table.aiz-table tbody tr.ap-empty-row td {
+    padding: 0;
+    border-top: 1px solid var(--ap-line);
+}
+.ap-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 46px 20px;
+    gap: 4px;
+}
+.ap-empty-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--ap-bg-soft);
+    border: 1px solid var(--ap-line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: var(--ap-muted);
+    margin-bottom: 10px;
+}
+.ap-empty-heading {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ap-ink);
+}
+.ap-empty-message {
+    margin: 0 0 6px;
+    font-size: 12.5px;
+    color: var(--ap-muted);
+    max-width: 380px;
+}
+
+/* --- Sticky table header ------------------------------------------------- */
+/* Column labels stay visible while scrolling long lists.
+   The topbar is position:fixed (55px, 65px from lg), so the offset has to
+   clear it — at top:0 the header would sit underneath and be invisible. */
+.aiz-main-content table.aiz-table thead th {
+    position: sticky;
+    top: 55px;
+    z-index: 2;
+}
+@media (min-width: 992px) {
+    .aiz-main-content table.aiz-table thead th { top: 65px; }
+}
+/* Footable's responsive toggle and the date-range picker draw above it. */
+.aiz-main-content table.aiz-table thead th { background-clip: padding-box; }
+
+/* An ancestor with overflow makes sticky resolve against THAT box instead of
+   the viewport, which floated the header over the rows on the order detail
+   page. Tables inside a scroll wrapper, and invoice tables, stay static. */
+.aiz-main-content .table-responsive table.aiz-table thead th,
+.aiz-main-content table.invoice-summary thead th {
+    position: static;
+}
+
+/* --- Row action buttons -------------------------------------------------- */
+/* The markup already settles on .btn-soft-* .btn-icon .btn-circle .btn-sm;
+   these rules make size, spacing and hover identical everywhere. */
+.aiz-main-content table.aiz-table td .btn-icon i {
+    font-size: 16px;
+    font-weight: 700;
+    -webkit-text-stroke: 0.3px currentColor;
+}
+.aiz-main-content table.aiz-table td .btn-icon.btn-circle {
+    width: 30px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .12s ease, box-shadow .12s ease, background-color .15s ease;
+}
+.aiz-main-content table.aiz-table td .btn-icon.btn-circle:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(44, 74, 124, .18);
+}
+/* Consistent gap without needing a wrapper element on every page. */
+.aiz-main-content table.aiz-table td .btn-icon.btn-circle + .btn-icon.btn-circle { margin-left: 5px; }
+
+/* Keep the action cell on one line so buttons don't wrap in narrow columns */
+.aiz-main-content table.aiz-table td.text-right { white-space: nowrap; }
+
+/* --- Selected row -------------------------------------------------------- */
+/* Makes bulk selection visible; :has is supported by all current browsers and
+   degrades to no highlight where it isn't. */
+.aiz-main-content table.aiz-table tbody tr:has(.check-one:checked) {
+    background: var(--soft-primary);
+}
+
+/* --- Small screens ------------------------------------------------------- */
+/* No horizontal-scroll wrapper here on purpose: the theme runs Footable and
+   the tables carry data-breakpoints, so columns already collapse into an
+   expandable row. Forcing a min-width + overflow container would fight that
+   and clip the row action dropdowns against the container edge.
+   Sticky headers are dropped on phones, where the toolbar eats the space. */
+@media (max-width: 767.98px) {
+    .aiz-main-content table.aiz-table thead th { position: static; }
+}
+
+
+/* ============================================================================
+   7b. FORMS                                                       [Phase 5]
+   Deliberately CSS-only. Field names, the publish/unpublish button values and
+   every input stay exactly as they were, so submission behaviour cannot change.
+   ============================================================================ */
+
+/* --- Labels & help text --- */
+.aiz-main-content .col-from-label,
+.aiz-main-content label:not(.aiz-checkbox):not(.aiz-switch):not(.aiz-radio) {
+    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--ap-ink);
+}
+.aiz-main-content .form-group small,
+.aiz-main-content .form-group .text-muted small {
+    color: var(--ap-muted);
+    font-size: 11.5px;
+}
+/* Required marker */
+.aiz-main-content .col-from-label .text-danger,
+.aiz-main-content label .text-danger { font-weight: 700; }
+
+/* --- Inputs --- */
+.aiz-main-content .form-control {
+    border-color: var(--ap-line-strong);
+    border-radius: var(--ap-r-sm);
+    color: var(--ap-ink);
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+.aiz-main-content .form-control:focus {
+    border-color: var(--ap-navy);
+    box-shadow: 0 0 0 3px rgba(44, 74, 124, .12);
+}
+.aiz-main-content .form-control::placeholder { color: #b4bcca; }
+.aiz-main-content textarea.form-control { min-height: 90px; }
+
+/* Invalid fields */
+.aiz-main-content .form-control.is-invalid,
+.aiz-main-content .form-control[aria-invalid="true"] {
+    border-color: var(--ap-red);
+}
+.aiz-main-content .invalid-feedback { color: var(--ap-red-ink); font-size: 11.5px; }
+
+/* Validation summary */
+.aiz-main-content .alert-danger {
+    border: 1px solid rgba(253, 93, 125, .35);
+    background: rgba(253, 93, 125, .08);
+    color: var(--ap-red-ink);
+    border-radius: var(--ap-r-md);
+}
+.aiz-main-content .alert-danger ul { margin: 0; padding-left: 18px; }
+.aiz-main-content .alert-danger li { font-size: 12.5px; }
+
+/* File uploader */
+.aiz-main-content .input-group-text.bg-soft-secondary {
+    background: var(--ap-bg-soft);
+    border-color: var(--ap-line-strong);
+    color: var(--ap-navy);
+    font-weight: 600;
+}
+
+/* --- Sticky save bar ------------------------------------------------------
+   position:sticky is self-limiting: on a short form the row simply renders in
+   place, and it only pins once the form is taller than the viewport. So the
+   794-line product form keeps Save reachable without affecting small forms.
+   :has() scopes this to rows that genuinely contain a submit button, which
+   keeps filter-bar and modal-footer buttons out of it. */
+.aiz-main-content form .card-body > .text-right:has(> button[type="submit"]),
+.aiz-main-content form .card-body > .form-group.text-right:has(> button[type="submit"]),
+.aiz-main-content form .col-12 > .text-right:has(> button[type="submit"]),
+.aiz-main-content form .col-12 > .btn-toolbar:has(button[type="submit"]) {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    background: #fff;
+    border-top: 1px solid var(--ap-line);
+    padding-top: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 0 !important;
+}
+/* Span the card's horizontal padding so the divider reaches both edges. */
+.aiz-main-content form .card-body > .text-right:has(> button[type="submit"]),
+.aiz-main-content form .card-body > .form-group.text-right:has(> button[type="submit"]) {
+    margin-left: -20px;
+    margin-right: -20px;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+/* A floated toolbar can't stick — lay it out with flex instead. */
+.aiz-main-content form .col-12 > .btn-toolbar.float-right {
+    float: none !important;
+    justify-content: flex-end;
+}
+
+/* ============================================================================
+   SETTINGS HUB                                                    [Phase 6]
+   ============================================================================ */
+.ap-settings-group { margin-bottom: 26px; }
+.ap-settings-group-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--ap-muted);
+}
+.ap-settings-group-title i { font-size: 15px; color: var(--ap-navy); }
+
+.ap-settings-tile {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    height: 100%;
+    padding: 15px 16px;
+    background: #fff;
+    border: 1px solid var(--ap-line);
+    border-radius: var(--ap-r-md);
+    box-shadow: var(--ap-shadow-sm);
+    color: var(--ap-ink);
+    transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+.ap-settings-tile:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--ap-shadow-md);
+    border-color: rgba(44, 74, 124, .3);
+    color: var(--ap-ink);
+    text-decoration: none;
+}
+.ap-settings-tile-icon {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    border-radius: var(--ap-r-sm);
+    background: var(--soft-primary);
+    color: var(--ap-navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+.ap-settings-tile-text { min-width: 0; line-height: 1.35; }
+.ap-settings-tile-text .nm {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ap-ink);
+}
+.ap-settings-tile-text .ds {
+    display: block;
+    margin-top: 2px;
+    font-size: 11.5px;
+    color: var(--ap-muted);
+}
+
+/* --- Long-form section tabs ---------------------------------------------- */
+/* Built at runtime by backend/inc/form_tabs.blade.php. */
+.ap-form-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 14px;
+}
+.ap-form-tabs li { margin: 0; }
+.ap-form-tab {
+    border: 1px solid var(--ap-line-strong);
+    background: #fff;
+    color: var(--ap-muted);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.ap-form-tab:hover {
+    color: var(--ap-navy);
+    border-color: rgba(44, 74, 124, .35);
+    background: var(--ap-bg-soft);
+}
+.ap-form-tab.active {
+    background: var(--ap-navy);
+    border-color: var(--ap-navy);
+    color: #fff;
+}
+.ap-form-tab:focus { outline: 2px solid rgba(44, 74, 124, .35); outline-offset: 1px; }
+
+/* --- Order detail totals ------------------------------------------------- */
+.ap-order-totals {
+    max-width: 340px;
+    margin-top: 16px;
+}
+.ap-order-totals table td { border-top: 1px solid var(--ap-line); padding: 8px 0; }
+.ap-order-totals table tr:first-child td { border-top: 0; }
+.ap-order-totals .ap-order-grand td {
+    border-top: 2px solid var(--ap-line-strong);
+    padding-top: 12px;
+}
+.ap-order-totals .ap-order-grand td:last-child { color: var(--ap-navy) !important; font-weight: 700; }
+
+/* ============================================================================
+   7c. POLISH                                                      [Phase 7]
+   ============================================================================ */
+
+/* --- Submit spinner (double-submit guard) --- */
+.ap-spinner {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    margin-right: 7px;
+    vertical-align: -2px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: ap-spin .6s linear infinite;
+}
+@keyframes ap-spin { to { transform: rotate(360deg); } }
+/* Blocks further clicks without using [disabled], which would drop the
+   button's name/value from the submitted form data. */
+.ap-btn-loading { cursor: progress; opacity: .85; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+    .ap-spinner { animation-duration: 2s; }
+}
+
+/* --- Toast notifications --- */
+.aiz-notify.alert {
+    border: 0;
+    border-radius: var(--ap-r-md);
+    box-shadow: var(--ap-shadow-md);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 13px 40px 13px 16px;
+}
+.aiz-notify.alert-success { background: #1e9e7d; color: #fff; }
+.aiz-notify.alert-danger  { background: #d6455d; color: #fff; }
+.aiz-notify.alert-warning { background: #b8860b; color: #fff; }
+.aiz-notify.alert-info,
+.aiz-notify.alert-dark    { background: var(--ap-navy); color: #fff; }
+.aiz-notify.alert .close  { color: #fff; opacity: .8; text-shadow: none; }
+.aiz-notify.alert .close:hover { opacity: 1; }
+
+/* --- Modals --- */
+.modal-content {
+    border: 0;
+    border-radius: var(--ap-r-lg);
+    box-shadow: 0 18px 50px rgba(27, 38, 60, .25);
+}
+.modal-header {
+    border-bottom: 1px solid var(--ap-line);
+    padding: 16px 20px;
+}
+.modal-header .modal-title { font-size: 14px; font-weight: 700; color: var(--ap-ink); }
+.modal-body   { padding: 20px; font-size: 13px; color: var(--ap-ink); }
+.modal-footer { border-top: 1px solid var(--ap-line); padding: 14px 20px; }
+
+/* --- Buttons --- */
+.aiz-main-content .btn { border-radius: var(--ap-r-sm); font-weight: 600; }
+.aiz-main-content .btn-primary { background-color: var(--ap-navy); border-color: var(--ap-navy); }
+.aiz-main-content .btn-primary:hover,
+.aiz-main-content .btn-primary:focus {
+    background-color: var(--ap-navy-dark);
+    border-color: var(--ap-navy-dark);
+}
+.aiz-main-content .btn.btn-circle { border-radius: 50%; }
+
+/* --- Focus visibility (keyboard users) --- */
+.aiz-main-content a:focus-visible,
+.aiz-main-content .btn:focus-visible,
+.aiz-sidebar a:focus-visible,
+.aiz-topbar a:focus-visible,
+.aiz-topbar .btn:focus-visible {
+    outline: 2px solid var(--ap-side-accent);
+    outline-offset: 2px;
+}
+
+/* --- Print --- */
+@media print {
+    .aiz-sidebar-wrap, .aiz-topbar, .ap-page-actions, .no-print { display: none !important; }
+    .aiz-content-wrapper { padding: 0 !important; }
+    .aiz-main-content .card { box-shadow: none; border-color: #ddd; }
+}
+
+/* ============================================================================
+   8. LEGACY TITLEBAR
+   Pages not yet migrated to backend/inc/page_header.blade.php still use
+   .aiz-titlebar. Kept visually aligned with the new header so the panel
+   doesn't look half-converted during the rollout.
+   ============================================================================ */
+.aiz-titlebar h1,
+.aiz-titlebar h5 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ap-ink);
+    margin: 0;
+}

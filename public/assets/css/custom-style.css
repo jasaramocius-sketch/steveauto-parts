@@ -1,0 +1,103 @@
+/*your custom css goes here*/
+
+/* ============================================================
+   Custom pagination — matches the rounded-square design.
+   Loaded after aiz-core.css so these rules win the cascade.
+   ============================================================ */
+.steve-pagination .pagination,
+.aiz-pagination .steve-pagination .pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    align-items: center;
+}
+
+.aiz-pagination-center .steve-pagination .pagination,
+.steve-pagination .pagination {
+    justify-content: center;
+}
+
+.aiz-pagination-right .steve-pagination .pagination {
+    justify-content: flex-end;
+}
+
+.steve-pagination .pagination .page-item {
+    margin: 0;
+}
+
+.steve-pagination .pagination .page-item .page-link,
+.steve-pagination .pagination .page-item.disabled .page-link {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    line-height: 1 !important;
+    padding: 0 8px !important;
+    border: 1px solid #E2E2E2 !important;
+    border-radius: 0 !important;
+    background-color: #FFFFFF !important;
+    color: #2B2B2B !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+    transition: border-color .15s ease-in-out, background-color .15s ease-in-out, color .15s ease-in-out;
+}
+
+.steve-pagination .pagination .page-item:not(.active):not(.disabled) .page-link:hover,
+.steve-pagination .pagination .page-item:not(.active):not(.disabled) .page-link:focus {
+    border-color: var(--primary, #f77b0b) !important;
+    background-color: #FFFFFF !important;
+    color: var(--primary, #f77b0b) !important;
+    outline: none;
+}
+
+.steve-pagination .pagination .page-item.active .page-link {
+    background-color: var(--primary, #f77b0b) !important;
+    border-color: var(--primary, #f77b0b) !important;
+    color: #FFFFFF !important;
+    cursor: default;
+}
+
+.steve-pagination .pagination .page-item.disabled .page-link {
+    color: #B8B8B8 !important;
+    background-color: #FFFFFF !important;
+    border-color: #EDEDED !important;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.steve-pagination .pagination .page-link.page-arrow i {
+    font-size: 13px;
+    line-height: 1;
+}
+
+.steve-pagination .pagination .page-link.page-ellipsis {
+    border-color: transparent !important;
+    background-color: transparent !important;
+    color: #6E6E6E !important;
+    cursor: default;
+    pointer-events: none;
+    min-width: 28px !important;
+    padding: 0 6px !important;
+}
+
+/* Responsive — slightly tighter on small screens */
+@media (max-width: 575px) {
+    .steve-pagination .pagination {
+        gap: 4px;
+    }
+    .steve-pagination .pagination .page-item .page-link,
+    .steve-pagination .pagination .page-item.disabled .page-link {
+        min-width: 26px !important;
+        height: 26px !important;
+        min-height: 26px !important;
+        font-size: 11px !important;
+        padding: 0 6px !important;
+    }
+}
