@@ -320,15 +320,21 @@
     @if (count($featured_categories) > 0)
         <section class="mb-2 mb-md-3 mt-2 mt-md-3">
             <div class="container">
-                <div class="bg-white">
-                    <!-- Top Section -->
-                    <div class="d-flex mb-2 mb-md-3 align-items-baseline justify-content-between">
-                        <!-- Title -->
-                        <h3 class="fs-16 fs-md-20 fw-700 mb-2 mb-sm-0">
-                            <span class="">{{ translate('Featured Categories') }}</span>
-                        </h3>
+                <!-- Top Section -->
+                <div class="mb-2 mb-md-3">
+                    <!-- Eyebrow label -->
+                    <div class="d-flex align-items-center mb-1">
+                        <span class="d-inline-block bg-primary mr-2" style="width:28px;height:3px;border-radius:2px;"></span>
+                        <span class="text-primary fw-700 fs-12 text-uppercase" style="letter-spacing:2px;">{{ translate('Browse') }}</span>
+                    </div>
+                    <!-- Title + Links -->
+                    <div class="d-flex align-items-end justify-content-between">
+                        <div>
+                            <h2 class="fw-700 text-dark text-uppercase mb-1 fs-20 fs-md-24">{{ translate('Featured Categories') }}</h2>
+                            <p class="text-secondary fs-13 mb-0">{{ translate('Find the right parts by category') }}</p>
+                        </div>
                         <!-- Links -->
-                        <div class="d-flex">
+                        <div class="d-flex flex-shrink-0 ml-3">
                             <a class="text-blue fs-10 fs-md-12 fw-700 hov-text-primary animate-underline-primary" href="{{ route('categories.all') }}">{{ translate('View All Categories') }}</a>
                         </div>
                     </div>
@@ -725,12 +731,22 @@
         <section class="mb-2 mb-md-3 mt-2 mt-md-3">
             <div class="container">
                 <!-- Top Section -->
-                <div class="d-flex mb-2 mb-md-3 align-items-baseline justify-content-between">
-                    <!-- Title -->
-                    <h3 class="fs-16 fs-md-20 fw-700 mb-2 mb-sm-0">{{ translate('Top Brands') }}</h3>
-                    <!-- Links -->
-                    <div class="d-flex">
-                        <a class="text-blue fs-10 fs-md-12 fw-700 hov-text-primary animate-underline-primary" href="{{ route('brands.all') }}">{{ translate('View All Brands') }}</a>
+                <div class="mb-2 mb-md-3">
+                    <!-- Eyebrow label -->
+                    <div class="d-flex align-items-center mb-1">
+                        <span class="d-inline-block bg-primary mr-2" style="width:28px;height:3px;border-radius:2px;"></span>
+                        <span class="text-primary fw-700 fs-12 text-uppercase" style="letter-spacing:2px;">{{ translate('Trusted Names') }}</span>
+                    </div>
+                    <!-- Title + Links -->
+                    <div class="d-flex align-items-end justify-content-between">
+                        <div>
+                            <h2 class="fw-700 text-dark text-uppercase mb-1 fs-20 fs-md-24">{{ translate('Top Brands') }}</h2>
+                            <p class="text-secondary fs-13 mb-0">{{ translate('Shop from brands you know and trust') }}</p>
+                        </div>
+                        <!-- Links -->
+                        <div class="d-flex flex-shrink-0 ml-3">
+                            <a class="text-blue fs-10 fs-md-12 fw-700 hov-text-primary animate-underline-primary" href="{{ route('brands.all') }}">{{ translate('View All Brands') }}</a>
+                        </div>
                     </div>
                 </div>
                 <!-- Brands Section -->
@@ -771,7 +787,7 @@
                     <span class="text-primary fw-700 fs-12 text-uppercase" style="letter-spacing:2px;">{{ translate("Why Steve's") }}</span>
                 </div>
                 <h2 class="fw-700 text-dark text-uppercase mb-2 fs-20 fs-md-24">{{ translate('Buy With Confidence') }}</h2>
-                <p class="text-dark fs-14 mb-4 mb-md-5">{{ translate("40 years of getting it right. Here's how we make sure you get the right part, every time.") }}</p>
+                <p class="text-dark fs-14 mb-4 mb-md-3">{{ translate("40 years of getting it right. Here's how we make sure you get the right part, every time.") }}</p>
 
                 <!-- Feature cards -->
                 <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 gutters-16">
@@ -817,7 +833,7 @@
                 <span class="text-primary fw-700 fs-12 text-uppercase" style="letter-spacing:2px;">{{ translate('Trusted Brands') }}</span>
             </div>
             <h2 class="fw-700 text-dark text-uppercase mb-2 fs-20 fs-md-24">{{ translate('Leading Brands, Real Reviews') }}</h2>
-            <p class="text-dark fs-14 mb-4 mb-md-5">{{ translate('We carry the brands you trust. See what real customers are saying.') }}</p>
+            <p class="text-dark fs-14 mb-4 mb-md-3">{{ translate('We carry the brands you trust. See what real customers are saying.') }}</p>
 
             <!-- Review cards -->
             <div class="row row-cols-1 row-cols-md-3 gutters-16">

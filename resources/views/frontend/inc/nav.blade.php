@@ -130,9 +130,9 @@
                             $header_logo = get_setting('header_logo');
                         @endphp
                         @if($header_logo != null)
-                            <img src="{{ uploaded_asset($header_logo) }}" alt="{{ env('APP_NAME') }}" class="mw-100 h-80px h-md-50px" height="40">
+                            <img src="{{ uploaded_asset($header_logo) }}" alt="{{ env('APP_NAME') }}" class="mw-100 h-60px h-md-50px" height="40">
                         @else
-                            <img src="{{ static_asset('assets/img/logo.png') }}" alt="{{ env('APP_NAME') }}" class="mw-100 h-80px h-md-50px" height="40">
+                            <img src="{{ static_asset('assets/img/logo.png') }}" alt="{{ env('APP_NAME') }}" class="mw-100 h-60px h-md-50px" height="40">
                         @endif
                     </a>
                 </div>
@@ -508,7 +508,7 @@
             <i class="las la-times la-2x text-primary"></i>
         </button>
         @auth
-            <span class="d-flex align-items-center nav-user-info pl-4">
+            <span class="d-flex align-items-center nav-user-info pl-4 pt-4">
                 <!-- Image -->
                 <span class="size-40px rounded-circle overflow-hidden border border-transparent nav-user-img">
                     @if (Auth::user()->avatar_original != null)
@@ -524,7 +524,7 @@
             </span>
         @else
             <!--Login & Registration -->
-            <span class="d-flex align-items-center nav-user-info pl-4">
+            <span class="d-flex align-items-center nav-user-info pl-4 pt-4">
                 <!-- Image -->
                 <span class="size-40px rounded-circle overflow-hidden border d-flex align-items-center justify-content-center nav-user-img">
                     <svg xmlns="http://www.w3.org/2000/svg" width="19.902" height="20.012" viewBox="0 0 19.902 20.012">

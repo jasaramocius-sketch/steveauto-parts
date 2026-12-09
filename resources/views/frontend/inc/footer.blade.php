@@ -45,7 +45,7 @@
 <section class="py-3 text-light footer-widget border-bottom" style="border-color: #3d3d46 !important; background-color: #212129 !important;">
     <div class="container">
         @if ($show_about)
-            <div class="mt-3 mb-4">
+            <div class="mt-3 mb-4 d-flex align-items-start">
                 <a href="{{ route('home') }}" class="d-block">
                     @if(get_setting('footer_logo') != null)
                         <img class="lazyload" src="{{ static_asset('assets/img/placeholder-rect.jpg') }}" data-src="{{ uploaded_asset(get_setting('footer_logo')) }}" alt="{{ env('APP_NAME') }}" height="60" style="height: 60px;">
@@ -57,7 +57,11 @@
         @endif
         <div class="row">
             <div class="col-xl-6 col-lg-7">
-                @if ($show_about)
+                @php
+                    $aboutDesc = get_setting('about_us_description', null, App::getLocale());
+                    $aboutDescHasContent = filled(trim(preg_replace('/\xc2\xa0|\s+/u', ' ', strip_tags((string) $aboutDesc, '<img><iframe>'))));
+                @endphp
+                @if ($show_about && $aboutDescHasContent)
                     <div class="mb-4 text-secondary text-justify">
                         {!! get_setting('about_us_description',null,App::getLocale()) !!}
                     </div>

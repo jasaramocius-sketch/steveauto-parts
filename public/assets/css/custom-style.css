@@ -101,3 +101,12 @@
         padding: 0 6px !important;
     }
 }
+
+button.btn.btn-sm.p-4.hide-top-menu-bar {
+    position: absolute;
+    right: -16px;
+    top: 5px;
+}
+.collapse-sidebar.c-scrollbar-light.text-left{
+    position: relative; 
+}
