@@ -35,6 +35,9 @@
                             </div>
                         </div>
                     </div>
+                    @if (!$loop->last)
+                        <hr class="mb-0">
+                    @endif
                 </div>
             </section>
         @endif

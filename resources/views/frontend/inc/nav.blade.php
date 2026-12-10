@@ -114,7 +114,7 @@
         <div class="container">
             <div class="d-flex align-items-center">
                 <!-- Mobile left action: menu button (equal-width cell keeps the logo centered) -->
-                <div class="d-lg-none d-flex align-items-center" style="flex: 1 1 0;">
+                <div class="d-lg-none d-flex align-items-center pr-2" style="/*flex: 1 1 0;*/">
                     <button type="button" class="btn p-0 active" data-toggle="class-toggle" data-target=".aiz-top-menu-sidebar">
                         <svg id="Component_43_1" data-name="Component 43 – 1" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
                             <rect id="Rectangle_19062" data-name="Rectangle 19062" width="16" height="2" transform="translate(0 7)" fill="#919199"/>

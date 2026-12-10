@@ -270,7 +270,7 @@
                                 <li class="mb-2">
                                     <p class="fs-13 text-secondary mb-1">{{ translate('Email') }}</p>
                                     <p class="">
-                                        <a href="mailto:{{ get_setting('contact_email') }}" target="_blank" rel="noopener noreferrer" class="fs-13 text-soft-light hov-text-primary">{{ get_setting('contact_email') }}</a>
+                                        <a href="mailto:{{ get_setting('contact_email') }}" target="_blank" rel="noopener noreferrer" class="fs-13 text-soft-light hov-text-primary d-flex align-items-center g-1"><i class="las la-envelope fs-16 pr-1"></i> {{ get_setting('contact_email') }}</a>
                                     </p>
                                 </li>
                             @endif

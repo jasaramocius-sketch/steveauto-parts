@@ -17,6 +17,7 @@
         .flash-sale-banner .fsb-offer { font-size: 14px; font-weight: 600; opacity: 0.95; }
         .flash-sale-banner .fsb-cta { font-size: 18px; font-weight: 800; text-transform: uppercase; }
         @media (max-width: 575.98px) {
+            .vehicle-finder { padding: 0 10px; }
             .flash-sale-banner { padding: 16px 18px; }
             .flash-sale-banner .fsb-title { font-size: 22px; }
             .flash-sale-banner .fsb-sub { font-size: 16px; }
@@ -344,8 +345,8 @@
                     <div class="aiz-carousel sm-gutters-17" data-items="8" data-xxl-items="8" data-xl-items="6" data-lg-items="5" data-md-items="4" data-sm-items="3" data-xs-items="2" data-arrows="true" data-dots="false" data-autoplay="true" data-infinite="true">
                         @foreach ($featured_categories as $key => $category)
                             <div class="carousel-box position-relative text-center has-transition hov-scale-img hov-animate-outline border-right border-top border-bottom @if($key == 0) border-left @endif">
-                                <a href="{{ route('products.category', $category->slug) }}" class="d-block">
-                                    <img src="{{ product_asset($category->banner) }}" class="lazyload h-130px mx-auto has-transition p-2 p-sm-4 mw-100"
+                                <a href="{{ route('products.category', $category->slug) }}" class="d-flex align-items-center justify-content-center h-130px w-130px overflow-hidden">
+                                    <img src="{{ product_asset($category->banner) }}" class="lazyload mx-auto has-transition p-2 mw-100"
                                         alt="{{ $category->getTranslation('name') }}" onerror="this.onerror=null;this.src='{{ static_asset('assets/img/placeholder.jpg') }}';">
                                 </a>
                                 <h6 class="text-dark mb-3 h-40px text-truncate-2">
@@ -760,7 +761,7 @@
                     @foreach ($top_brands as $value)
                         @php $brand = $top_brands_map->get($value); @endphp
                         @if ($brand != null)
-                            <div class="col mb-2">
+                            <div class="col mb-4">
                                 <a href="{{ route('products.brand', $brand->slug) }}"
                                    class="d-flex flex-column align-items-center justify-content-center text-reset bg-white border rounded shadow-sm h-100 p-3 hov-shadow-out has-transition">
                                     <span class="d-flex align-items-center justify-content-center w-100" style="height:70px;">

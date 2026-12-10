@@ -27,18 +27,26 @@
 - [x] T-016: Footer - hide About description wrapper when `about_us_description` is empty/null/empty-HTML (`resources/views/frontend/inc/footer.blade.php`; content check added).
 - [x] T-017: Header logo size tweak (`h-80px` -> `h-60px`) in `resources/views/frontend/inc/nav.blade.php`.
 - [x] T-018: Mobile top-menu sidebar UI tweak - close-button positioning + user-info top spacing (`resources/views/frontend/inc/nav.blade.php`, `public/assets/css/custom-style.css`).
+- [x] T-019: Footer contact email UI tweak - icon + inline flex layout (`resources/views/frontend/inc/footer.blade.php`).
+- [x] T-020: Homepage mobile vehicle-finder spacing tweak (`.vehicle-finder` padding on small screens) in `resources/views/frontend/index.blade.php`.
+- [x] T-021: Featured Categories carousel image alignment tweak (fixed-size flex container for image) in `resources/views/frontend/index.blade.php`.
+- [x] T-022: Home categories section - add divider `<hr>` between category blocks except last (`resources/views/frontend/partials/home_categories_section.blade.php`).
+- [x] T-029: Footer contact email icon spacing refinement (`pr-1`) in `resources/views/frontend/inc/footer.blade.php`.
+- [x] T-030: Mobile header left menu button spacing tweak (`pr-2`, commented flex rule) in `resources/views/frontend/inc/nav.blade.php`.
+- [x] T-031: Top Brands grid item spacing tweak (`mb-2` -> `mb-4`) in `resources/views/frontend/index.blade.php`.
 
 ### Uncommitted git changes (2026-12-09)
-- [ ] T-019: Review and commit pending working-tree changes (4 modified files, 51 insertions / 22 deletions; `Tasks.md` untracked):
-  - `public/assets/css/custom-style.css` (sidebar close-button/user-info spacing styles)
-  - `resources/views/frontend/inc/footer.blade.php` (hide empty about-description block)
-  - `resources/views/frontend/inc/nav.blade.php` (logo size + sidebar spacing tweaks)
-  - `resources/views/frontend/index.blade.php` (Featured Categories + Top Brands heading style)
+- [ ] T-023: Review and commit pending working-tree changes (current):
   - `Tasks.md` (task tracking updates)
+  - `resources/views/frontend/inc/footer.blade.php` (hide empty about-description block + contact email icon/layout tweak)
+  - `resources/views/frontend/inc/nav.blade.php` (mobile left menu button spacing tweak)
+  - `resources/views/frontend/index.blade.php` (Featured Categories/Top Brands Best Sellers-style headings + mobile vehicle-finder padding + featured-category image alignment + Top Brands spacing)
+  - `resources/views/frontend/partials/home_categories_section.blade.php` (divider between category blocks)
+- [ ] T-032: Handle untracked `live-steavauto_new_full_backup07122026.sql` (15,229,309,185 bytes) - add to `.gitignore` or move out of repo; do not commit.
 
 ### Git history / repo state (2026-12-09)
-- [x] T-020: Verify remote URL is canonical `https://github.com/jasaramocius-sketch/steveauto-parts.git` for fetch + push.
-- [x] T-021: Confirm `origin/main` and local `main` match at `d86008c` (push verified via `git ls-remote`).
-- [x] T-022: Confirm large files stay ignored (`-.git.zip`, `steavauto_new_full_backup.sql`) and are not in git status.
-- [ ] T-023: Optional cleanup: local branches `07-12` and `07/12` still point to old `eb71cc1` (remote `07/12` = `2f68be0`); delete/rename after confirming they are not needed.
-- [ ] T-024: After T-019 commit, push the UI tweaks to `origin/main` (only on user confirmation).
+- [x] T-024: Verify remote URL is canonical `https://github.com/jasaramocius-sketch/steveauto-parts.git` for fetch + push.
+- [x] T-025: Confirm `origin/main` and local `main` match at `d86008c` (push verified via `git ls-remote`).
+- [x] T-026: Confirm large files stay ignored (`-.git.zip`, `steavauto_new_full_backup.sql`) and are not in git status.
+- [ ] T-027: Optional cleanup: local branches `07-12` and `07/12` still point to old `eb71cc1` (remote `07/12` = `2f68be0`); delete/rename after confirming they are not needed.
+- [ ] T-028: After T-023 commit, push the UI tweaks to `origin/main` (only on user confirmation).
